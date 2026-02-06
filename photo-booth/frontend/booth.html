@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Photo Booth</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    video {
+      width: 70%;
+      max-width: 640px;
+      border-radius: 18px;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+    }
+
+    h1 {
+      margin-bottom: 5px;
+    }
+
+    #status {
+      margin-top: 15px;
+      color: #aaa;
+      font-size: 16px;
+    }
+
+    #countdown {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 120px;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 0 20px black;
+      z-index: 999;
+      display: none;
+    }
+
+    #flash {
+      position: fixed;
+      inset: 0;
+      background: white;
+      opacity: 0;
+      z-index: 998;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>📸 Get Ready!</h1>
+  <p id="status">Preparing camera…</p>
+  <div id="countdown"></div>
+  <div id="flash"></div>
+
+
+  <video id="video" autoplay playsinline></video>
+  <canvas id="canvas" hidden></canvas>
+
+  <script>
+    if (!localStorage.getItem("emails")) {
+      alert("Please start from email page");
+      window.location.href = "index.html";
+    }
+  </script>
+
+  <script src="js/config.js"></script>
+  <script src="js/camera.js"></script>
+</body>
+
+</html>
